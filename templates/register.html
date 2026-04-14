@@ -1,71 +1,148 @@
 {% extends "base.html" %}
 
-{% block title %}Daftar Akun - WeddingID{% endblock %}
+{% block title %}Bergabung — WeddingID{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* Animasi fade-in yang lembut */
-    .fade-up-elegant {
-        animation: fadeUpElegant 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    :root { 
+        --gold: #b3925a; 
+        --gold-light: #ecd4a5;
+        --bg-light: #F9F5F0;
+        --text-dark: #333333;
     }
 
-    @keyframes fadeUpElegant {
-        from { opacity: 0; transform: translateY(30px); }
+    .font-luxury { font-family: 'Cormorant Garamond', serif; }
+
+    /* Animasi Entry yang Ultra Smooth */
+    .reveal-card {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: revealCard 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    @keyframes revealCard {
         to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Efek Glassmorphism Terang */
+    .glass-premium {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(179, 146, 90, 0.2);
+    }
+
+    /* Input Styling */
+    .input-luxury {
+        background: rgba(255, 255, 255, 0.5) !important;
+        border: 1px solid rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .input-luxury:focus {
+        background: #fff !important;
+        border-color: var(--gold) !important;
+        box-shadow: 0 10px 25px -5px rgba(179, 146, 90, 0.1) !important;
+        transform: translateY(-2px);
+    }
+
+    /* Button Shimmer */
+    .btn-prestige {
+        position: relative;
+        overflow: hidden;
+        background: var(--text-dark);
+        color: white;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        letter-spacing: 0.4em;
+    }
+
+    .btn-prestige:hover {
+        background: var(--gold);
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(179, 146, 90, 0.3);
+    }
+
+    .ornament-line {
+        height: 1px;
+        width: 40px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="min-h-[85vh] flex items-center justify-center p-6 bg-[#fcfaf7]">
+<div class="min-h-[90vh] flex items-center justify-center p-6 bg-[#F9F5F0] relative overflow-hidden">
     
-    <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl shadow-gray-200/50 w-full max-w-md border border-white/50 fade-up-elegant">
-        
-        <div class="text-center mb-10">
-            <span class="text-[10px] tracking-[0.4em] text-[#c5a059] uppercase font-bold">Start Your Journey</span>
-            <h1 class="text-4xl font-luxury text-neutral-800 mt-2 mb-3">Create Account</h1>
-            <p class="text-gray-400 text-xs italic font-light tracking-wide">Langkah awal menuju hari bahagia Anda</p>
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white rounded-full blur-[120px] opacity-60"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#ecd4a5] rounded-full blur-[150px] opacity-20"></div>
+
+    <div class="reveal-card w-full max-w-lg relative z-10">
+        <div class="glass-premium p-10 md:p-16 rounded-[3rem] shadow-2xl shadow-gray-200/40 border border-white">
+            
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                    <div class="ornament-line"></div>
+                    <span class="text-[9px] tracking-[0.6em] text-[--gold] uppercase font-bold">The First Step</span>
+                    <div class="ornament-line"></div>
+                </div>
+                <h1 class="text-5xl font-luxury text-neutral-800 leading-tight">Create Account</h1>
+                <p class="text-gray-400 text-xs mt-4 font-light italic tracking-widest">Bergabunglah dalam ekosistem undangan digital premium</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="mb-8 text-[10px] text-amber-800 bg-amber-50/50 p-4 rounded-2xl border border-amber-100/50 text-center uppercase tracking-widest animate-pulse">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+            
+           <form method="POST" class="space-y-6">
+    <div class="space-y-3">
+        <label class="block text-[9px] font-bold uppercase tracking-[0.3em] text-gray-400 ml-2">Nama Lengkap</label>
+        <input type="text" name="full_name" placeholder="Contoh: Romeo Montague" required 
+            class="input-luxury w-full px-6 py-5 rounded-2xl outline-none transition-all text-sm font-medium">
+    </div>
+
+    <div class="space-y-3">
+        <label class="block text-[9px] font-bold uppercase tracking-[0.3em] text-gray-400 ml-2">Identitas Unik (Username)</label>
+        <input type="text" name="username" placeholder="romeo_royal" required 
+            class="input-luxury w-full px-6 py-5 rounded-2xl outline-none transition-all text-sm font-medium">
+    </div>
+
+    <div class="space-y-3">
+        <label class="block text-[9px] font-bold uppercase tracking-[0.3em] text-gray-400 ml-2">Kata Sandi (Password)</label>
+        <input type="password" name="password" placeholder="••••••••" required 
+            class="input-luxury w-full px-6 py-5 rounded-2xl outline-none transition-all text-sm font-medium">
+    </div>
+
+    <div class="space-y-3">
+        <label class="block text-[9px] font-bold uppercase tracking-[0.3em] text-gray-400 ml-2">Konfirmasi Sandi</label>
+        <input type="password" name="password_confirm" placeholder="••••••••" required 
+            class="input-luxury w-full px-6 py-5 rounded-2xl outline-none transition-all text-sm font-medium">
+    </div>
+
+    <div class="pt-6">
+        <button type="submit" 
+            class="btn-prestige w-full font-bold py-5 rounded-2xl shadow-2xl active:scale-[0.98] text-[10px] uppercase">
+            Konfirmasi Pendaftaran
+        </button>
+    </div>
+</form>
+            
+            <div class="mt-16 pt-8 border-t border-gray-100/50 text-center">
+                <p class="text-[9px] text-gray-400 uppercase tracking-[0.4em]">
+                    Sudah menjadi anggota? 
+                    <a href="/login" class="text-[--gold] font-black hover:text-neutral-800 transition-all duration-300 block mt-3">
+                        MASUK KE DASHBOARD
+                    </a>
+                </p>
+            </div>
         </div>
 
-        {% with messages = get_flashed_messages() %}
-          {% if messages %}
-            {% for message in messages %}
-              <div class="mb-6 text-[11px] text-red-500 bg-red-50/50 p-4 rounded-2xl border border-red-100 animate-pulse text-center uppercase tracking-widest">
-                {{ message }}
-              </div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-        
-        <form method="POST" class="space-y-6">
-            <div class="space-y-2">
-                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Choose Username</label>
-                <input type="text" name="username" placeholder="misal: romeo123" required 
-                    class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#c5a059]/20 focus:border-[#c5a059] transition-all duration-500 placeholder:text-gray-300">
-            </div>
-
-            <div class="space-y-2">
-                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Create Password</label>
-                <input type="password" name="password" placeholder="••••••••" required 
-                    class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#c5a059]/20 focus:border-[#c5a059] transition-all duration-500 placeholder:text-gray-300">
-            </div>
-
-            <div class="pt-4">
-                <button type="submit" 
-                    class="w-full bg-[#c5a059] text-white font-bold py-4 rounded-2xl shadow-xl shadow-[#c5a059]/30 hover:bg-black hover:shadow-black/20 transition-all duration-700 transform active:scale-95 tracking-[0.2em] text-[10px]">
-                    DAFTAR SEKARANG
-                </button>
-            </div>
-        </form>
-        
-        <div class="mt-12 pt-8 border-t border-gray-50 text-center">
-            <p class="text-[10px] text-gray-400 uppercase tracking-[0.3em]">
-                Sudah memiliki akun? 
-                <a href="/login" class="text-[#c5a059] font-black hover:text-black transition-colors duration-300">
-                    MASUK DISINI
-                </a>
-            </p>
-        </div>
+        <p class="text-center mt-10 text-[10px] text-gray-400 font-luxury italic opacity-60">"Every great love story begins with a single step."</p>
     </div>
 </div>
 {% endblock %}

@@ -1,289 +1,393 @@
 {% extends "base.html" %}
-{% block title %}Dashboard - Kelola Undangan Luxury{% endblock %}
+{% block title %}Control Panel - WeddingID{% endblock %}
 
 {% block extra_css %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <style>
-    :root { --gold: #c5a059; --gold-light: #ecd4a5; --gold-soft: rgba(197, 160, 89, 0.1); }
-    .gradient-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); }
-    .gold-text { color: var(--gold); }
+    :root { 
+        --primary-gold: #b3925a; 
+        --surface-100: #ffffff;
+        --surface-200: #fcfaf8;
+        --text-dark: #1f2937;
+        --text-muted: #6b7280;
+        --border-light: #e5e7eb;
+    }
+    body { background-color: var(--surface-200); color: var(--text-dark); overflow-x: hidden; }
+    .font-serif-luxury { font-family: 'Cormorant Garamond', serif; }
+    .admin-card { background: var(--surface-100); border-radius: 1rem; border: 1px solid var(--border-light); transition: box-shadow 0.4s ease; }
+    .admin-card:hover { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+    .field-label { display: block; text-transform: uppercase; font-weight: 700; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
+    input, textarea, select { width: 100%; padding: 0.875rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light) !important; background: var(--surface-100) !important; font-size: 0.9rem; transition: all 0.2s ease; outline: none; }
+    input:focus { border-color: var(--primary-gold) !important; }
     
-    /* Input & Placeholder styling */
-    input::placeholder, textarea::placeholder { font-style: italic; opacity: 0.5; }
+    .upload-zone { border: 1px dashed var(--border-light); border-radius: 0.75rem; transition: all 0.3s ease; position: relative; overflow: hidden; background: var(--surface-200); cursor: pointer; }
+    .upload-zone.active-preview { border-style: solid; border-color: var(--primary-gold); }
+    .img-preview-layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s ease; z-index: 10; pointer-events: none; }
+    .upload-zone.active-preview .img-preview-layer { opacity: 1; }
     
-    /* Custom Scrollbar for better UX */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 10px; }
+    .btn-primary { background: var(--text-dark); color: white; transition: all 0.3s ease; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; border-radius: 0.5rem; }
+    .btn-primary:hover { background: var(--primary-gold); }
 
-    /* Upload Area Styling */
-    .upload-card {
-        border: 2px dashed #e5e7eb;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-    .upload-card:hover { border-color: var(--gold); background-color: white; }
-    .upload-card.has-image { border-style: solid; border-color: var(--gold); }
-    
-    /* Preview Image Styling dalam upload card */
-    .preview-container {
-        position: absolute; inset: 0;
-        width: 100%; height: 100%;
-        opacity: 0; transition: opacity 0.3s ease;
-        z-index: 10;
-    }
-    .upload-card.has-image .preview-container { opacity: 1; }
-    .upload-card.has-image .upload-content { opacity: 0; }
+    .tab-btn { position: relative; padding-bottom: 10px; color: var(--text-muted); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.3s; cursor: pointer; }
+    .tab-btn.active { color: var(--text-dark); }
+    .tab-btn.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--primary-gold); }
+
+    .pkg-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: 1px solid var(--border-light); }
+    .pkg-card.selected-gold { border-color: var(--primary-gold); background: #fffcf5; box-shadow: 0 0 0 2px var(--primary-gold); }
+    .pkg-card.selected-purple { border-color: #a855f7; background: #faf5ff; box-shadow: 0 0 0 2px #a855f7; }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div data-aos="fade-right">
-            <h1 class="text-4xl font-luxury text-neutral-800 mb-2">Dashboard Pengguna</h1>
-            <p class="text-sm text-gray-400 font-light italic uppercase tracking-[0.2em]">Personalisasi Momen Abadi Anda dalam Tema Luxury</p>
+<div class="max-w-7xl mx-auto px-6 py-12">
+    <header class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8" data-aos="fade-in">
+        <div>
+            <nav class="flex items-center space-x-2 text-[10px] uppercase tracking-widest text-gray-400 mb-4">
+                <span>Console</span> / <span class="text-gray-900 font-bold">Workspace</span>
+            </nav>
+            <h1 class="text-5xl font-serif-luxury text-gray-900 leading-tight">Master <span class="italic">Control Panel</span></h1>
         </div>
-        <div class="flex items-center space-x-4 bg-white px-6 py-3 rounded-2xl border border-gray-100 shadow-sm" data-aos="fade-left">
-            <div class="text-right">
-                <p class="text-[9px] text-gray-400 uppercase font-bold tracking-widest">User ID: #{{ current_user.id }}</p>
-                <p class="text-[11px] gold-text font-bold uppercase">{{ current_user.username }}</p>
-            </div>
-            <div class="w-11 h-11 bg-[--gold-soft] rounded-full flex items-center justify-center gold-text font-bold text-lg border border-[--gold]/20">W</div>
+        
+        <div class="flex flex-col gap-2">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="text-[10px] px-6 py-3 rounded-lg font-bold tracking-widest uppercase shadow-sm
+                        {% if category == 'danger' %} bg-red-500 text-white 
+                        {% elif category == 'warning' %} bg-amber-500 text-white
+                        {% elif category == 'success' %} bg-neutral-900 text-white
+                        {% else %} bg-black text-white {% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
         </div>
+    </header>
+
+    <div class="flex space-x-12 border-b border-gray-100 mb-10">
+        <button onclick="switchTab('content-editor')" id="btn-editor" class="tab-btn active">Editor Undangan</button>
+        <button onclick="switchTab('guest-manager')" id="btn-guest" class="tab-btn">Guest Manager (Add-on)</button>
     </div>
 
-    <form method="POST" enctype="multipart/form-data">
-        <div class="grid lg:grid-cols-3 gap-10">
-            
-            <div class="lg:col-span-2 space-y-10">
-                
-                <div class="bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-8" data-aos="fade-up">
-                    <h3 class="text-xs font-bold gold-text uppercase tracking-[0.3em] flex items-center">
-                        <span class="w-8 h-8 rounded-full bg-[--gold-soft] flex items-center justify-center mr-3 border border-[--gold]/20">01</span> Manajemen Visual
-                    </h3>
-
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="space-y-3">
-                            <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Foto Hero Welcome (Cover Landscape)</label>
-                            <div class="upload-card rounded-3xl p-4 aspect-[16/9] flex flex-col items-center justify-center text-center group {% if inv and inv.hero_img %}has-image{% endif %}" id="drop-hero">
-                                <div class="preview-container">
-                                    <img src="{{ inv.hero_img if inv and inv.hero_img else '' }}" class="w-full h-full object-cover rounded-2xl" id="prev-hero">
+    <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-8">
+            <div id="content-editor" class="space-y-10">
+                <form id="main-form" method="POST" enctype="multipart/form-data" class="space-y-10">
+                    <div class="admin-card p-8 space-y-8" data-aos="fade-up">
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-gray-800 border-b border-gray-50 pb-6">01. Asset Media (Banner & Couple)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div>
+                                <span class="field-label">Gambar Hero</span>
+                                <div class="upload-zone aspect-[3/4] flex items-center justify-center {% if inv and inv.hero_img %}active-preview{% endif %}" id="drop-hero">
+                                    <div class="img-preview-layer"><img src="{{ inv.hero_img if inv and inv.hero_img else '' }}" class="w-full h-full object-cover" id="prev-hero"></div>
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center px-4">Pilih Gambar Hero</span>
+                                    <input type="file" name="hero_img_file" id="hero_img_file" accept="image/*" class="absolute inset-0 opacity-0 z-30">
                                 </div>
-                                <div class="upload-content space-y-2 relative z-20 transition-opacity duration-300">
-                                    <span class="text-3xl upload-icon transition-transform duration-300 group-hover:scale-110 block">🖼️</span>
-                                    <p class="text-[10px] text-neutral-400 font-medium uppercase tracking-wider">Klik/Drop Foto Hero</p>
+                            </div>
+                            <div>
+                                <span class="field-label">Gambar Couple</span>
+                                <div class="upload-zone aspect-[3/4] flex items-center justify-center {% if inv and inv.couple_img %}active-preview{% endif %}" id="drop-couple">
+                                    <div class="img-preview-layer"><img src="{{ inv.couple_img if inv and inv.couple_img else '' }}" class="w-full h-full object-cover" id="prev-couple"></div>
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center px-4">Pilih Gambar Couple</span>
+                                    <input type="file" name="couple_img_file" id="couple_img_file" accept="image/*" class="absolute inset-0 opacity-0 z-30">
                                 </div>
-                                <input type="file" name="hero_img_file" id="hero_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-30">
                             </div>
                         </div>
-
-                        <div class="space-y-3">
-                            <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Foto Romantis Berdua (Portrait Utama)</label>
-                            <div class="upload-card rounded-3xl p-4 aspect-[3/4] flex flex-col items-center justify-center text-center group {% if inv and inv.couple_img %}has-image{% endif %}" id="drop-couple">
-                                <div class="preview-container">
-                                    <img src="{{ inv.couple_img if inv and inv.couple_img else '' }}" class="w-full h-full object-cover rounded-2xl" id="prev-couple">
+                        
+                        <div class="grid grid-cols-2 gap-8 pt-8 border-t border-gray-50">
+                            <div class="space-y-4 text-center">
+                                <span class="field-label">Profil Pria</span>
+                                <div class="upload-zone w-32 h-32 mx-auto rounded-full flex items-center justify-center {% if inv and inv.groom_img %}active-preview{% endif %}" id="drop-groom">
+                                    <div class="img-preview-layer"><img src="{{ inv.groom_img if inv and inv.groom_img else '' }}" class="w-full h-full object-cover rounded-full" id="prev-groom"></div>
+                                    <span class="text-[9px] text-gray-400 font-bold uppercase">Foto Pria</span>
+                                    <input type="file" name="groom_img_file" id="groom_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 z-30">
                                 </div>
-                                <div class="upload-content space-y-2 relative z-20 transition-opacity duration-300">
-                                    <span class="text-3xl upload-icon transition-transform duration-300 group-hover:scale-110 block">👩‍❤️‍👨</span>
-                                    <p class="text-[10px] text-neutral-400 font-medium uppercase tracking-wider">Klik/Drop Foto Berdua</p>
+                            </div>
+                            <div class="space-y-4 text-center">
+                                <span class="field-label">Profil Wanita</span>
+                                <div class="upload-zone w-32 h-32 mx-auto rounded-full flex items-center justify-center {% if inv and inv.bride_img %}active-preview{% endif %}" id="drop-bride">
+                                    <div class="img-preview-layer"><img src="{{ inv.bride_img if inv and inv.bride_img else '' }}" class="w-full h-full object-cover rounded-full" id="prev-bride"></div>
+                                    <span class="text-[9px] text-gray-400 font-bold uppercase">Foto Wanita</span>
+                                    <input type="file" name="bride_img_file" id="bride_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 z-30">
                                 </div>
-                                <input type="file" name="couple_img_file" id="couple_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-30">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4 pt-6 border-t border-gray-100">
-                        <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Foto Profil Mempelai (Portrait Terpisah)</label>
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="upload-card rounded-2xl p-3 aspect-[3/4] flex flex-col items-center justify-center text-center group {% if inv and inv.groom_img %}has-image{% endif %}" id="drop-groom">
-                                <div class="preview-container">
-                                    <img src="{{ inv.groom_img if inv and inv.groom_img else '' }}" class="w-full h-full object-cover rounded-xl" id="prev-groom">
-                                </div>
-                                <div class="upload-content space-y-1 relative z-20">
-                                    <span class="text-2xl block">🤵</span>
-                                    <p class="text-[9px] text-neutral-400 font-bold uppercase tracking-wider">Foto Pria</p>
-                                </div>
-                                <input type="file" name="groom_img_file" id="groom_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-30">
-                            </div>
-                            <div class="upload-card rounded-2xl p-3 aspect-[3/4] flex flex-col items-center justify-center text-center group {% if inv and inv.bride_img %}has-image{% endif %}" id="drop-bride">
-                                <div class="preview-container">
-                                    <img src="{{ inv.bride_img if inv and inv.bride_img else '' }}" class="w-full h-full object-cover rounded-xl" id="prev-bride">
-                                </div>
-                                <div class="upload-content space-y-1 relative z-20">
-                                    <span class="text-2xl block">👰</span>
-                                    <p class="text-[9px] text-neutral-400 font-bold uppercase tracking-wider">Foto Wanita</p>
-                                </div>
-                                <input type="file" name="bride_img_file" id="bride_img_file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-30">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-10" data-aos="fade-up">
-                    
-                    <div class="space-y-6">
-                        <h3 class="text-xs font-bold gold-text uppercase tracking-[0.3em] flex items-center">
-                            <span class="w-8 h-8 rounded-full bg-[--gold-soft] flex items-center justify-center mr-3 border border-[--gold]/20">02</span> Data Pasangan
-                        </h3>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Nama Panggilan Pria</label>
-                                <input type="text" name="groom" value="{{ inv.groom_name if inv else '' }}" placeholder="Romeo" required 
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white focus:ring-4 focus:ring-[--gold-soft] outline-none transition-all">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Nama Panggilan Wanita</label>
-                                <input type="text" name="bride" value="{{ inv.bride_name if inv else '' }}" placeholder="Juliet" required 
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white focus:ring-4 focus:ring-[--gold-soft] outline-none transition-all">
-                            </div>
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-6 pt-2">
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Nama Orang Tua Pria (Putra Dari...)</label>
-                                <input type="text" name="groom_parents" value="{{ inv.groom_parents if inv else '' }}" placeholder="Bpk. Alex & Ibu Catherine"
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white outline-none transition-all">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Nama Orang Tua Wanita (Putri Dari...)</label>
-                                <input type="text" name="bride_parents" value="{{ inv.bride_parents if inv else '' }}" placeholder="Bpk. Julian & Ibu Maria"
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white outline-none transition-all">
                             </div>
                         </div>
                     </div>
 
-                    <div class="space-y-6 pt-10 border-t border-gray-100">
-                        <h3 class="text-xs font-bold gold-text uppercase tracking-[0.3em] flex items-center">
-                            <span class="w-8 h-8 rounded-full bg-[--gold-soft] flex items-center justify-center mr-3 border border-[--gold]/20">03</span> Waktu & Lokasi
-                        </h3>
-                        <div class="grid md:grid-cols-2 gap-6 mb-6">
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Tanggal Acara</label>
-                                <input type="date" name="wedding_date" value="{{ inv.wedding_date if inv else '' }}" required
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white focus:ring-4 focus:ring-[--gold-soft] outline-none transition-all">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Jam Mulai Akad (Contoh: 09:00)</label>
-                                <input type="time" name="wedding_time" value="{{ inv.wedding_time if inv else '' }}" required
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white outline-none transition-all">
-                            </div>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Nama Gedung & Kota</label>
-                                <input type="text" name="location_name" value="{{ inv.location_name if inv else '' }}" placeholder="Hotel Mulia, Jakarta Selatan" required 
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white outline-none transition-all">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Link Google Maps (URL Bagikan)</label>
-                                <input type="url" name="maps_url" value="{{ inv.maps_url if inv else '' }}" placeholder="https://maps.app.goo.gl/..." required 
-                                       class="w-full px-6 py-4 rounded-2xl border border-neutral-100 bg-neutral-50 focus:bg-white outline-none transition-all font-mono text-[11px]">
-                            </div>
+                    <div class="admin-card p-8 space-y-8" data-aos="fade-up">
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-gray-800 border-b border-gray-50 pb-6">02. Data Mempelai</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div><label class="field-label">Nama Pria</label><input type="text" name="groom" value="{{ inv.groom_name if inv else '' }}" required></div>
+                            <div><label class="field-label">Nama Wanita</label><input type="text" name="bride" value="{{ inv.bride_name if inv else '' }}" required></div>
+                            <div><label class="field-label">Orang Tua Pria</label><input type="text" name="groom_parents" placeholder="Bpk. X & Ibu Y" value="{{ inv.groom_parents if inv else '' }}"></div>
+                            <div><label class="field-label">Orang Tua Wanita</label><input type="text" name="bride_parents" placeholder="Bpk. A & Ibu B" value="{{ inv.bride_parents if inv else '' }}"></div>
                         </div>
                     </div>
 
-                    <div class="space-y-6 pt-10 border-t border-gray-100">
-                        <h3 class="text-xs font-bold gold-text uppercase tracking-[0.3em] flex items-center">
-                            <span class="w-8 h-8 rounded-full bg-[--gold-soft] flex items-center justify-center mr-3 border border-[--gold]/20">04</span> Konfigurasi Link
-                        </h3>
-                        <div class="flex items-center group">
-                            <span class="hidden sm:inline bg-neutral-100 px-6 py-4 rounded-l-2xl border border-r-0 border-neutral-100 text-gray-400 text-[10px] font-black italic tracking-tighter transition-colors group-focus-within:border-[--gold] group-focus-within:bg-[--gold-soft] group-focus-within:text-[--gold]">WEDDING.ID/TO/</span>
-                            <input type="text" name="slug" value="{{ inv.slug if inv else '' }}" placeholder="romeo-juliet" required id="slug-input"
-                                   class="w-full px-6 py-4 rounded-2xl sm:rounded-l-none sm:rounded-r-2xl border border-neutral-100 bg-neutral-50 focus:bg-white focus:ring-4 focus:ring-[--gold-soft] focus:border-[--gold] outline-none transition-all font-bold text-neutral-700">
+                    <div class="admin-card p-8 space-y-8" data-aos="fade-up">
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-gray-800 border-b border-gray-50 pb-6">03. Waktu & Lokasi</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div><label class="field-label">Tanggal Pernikahan</label><input type="date" name="wedding_date" value="{{ inv.wedding_date if inv else '' }}" required></div>
+                            <div><label class="field-label">Jam Acara</label><input type="time" name="wedding_time" value="{{ inv.wedding_time if inv else '' }}" required></div>
+                            <div class="md:col-span-2"><label class="field-label">Venue</label><input type="text" name="location_name" value="{{ inv.location_name if inv else '' }}" required></div>
+                            <div class="md:col-span-2"><label class="field-label">Google Maps URL</label><input type="url" name="maps_url" value="{{ inv.maps_url if inv else '' }}"></div>
                         </div>
                     </div>
-                    
-                    <button type="submit" class="w-full gradient-gold text-white font-bold py-6 rounded-2xl shadow-xl shadow-[--gold]/20 hover:brightness-110 active:scale-[0.98] transition-all tracking-[0.4em] text-[10px] uppercase mt-12">
-                        Simpan Perubahan & Publish
-                    </button>
-                </div>
+                    <button type="submit" class="btn-primary w-full py-5 shadow-lg active:scale-95 transition-all">Simpan Perubahan Koleksi</button>
+                </form>
             </div>
 
-            <div class="space-y-8 lg:sticky lg:top-28 lg:h-max">
-                <div class="bg-neutral-900 p-8 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden group" data-aos="fade-left">
-                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-[--gold]/20 rounded-full blur-3xl transition-all group-hover:bg-[--gold]/30"></div>
-                    <div class="flex items-center justify-between mb-8 relative z-10">
-                        <h3 class="text-[10px] font-bold uppercase tracking-widest gold-text">Status: Live</h3>
-                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></div>
+            <div id="guest-manager" class="hidden space-y-10">
+                <div class="admin-card p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <h3 class="text-lg font-serif-luxury font-bold">Daftar Tamu Undangan</h3>
+                            <p class="text-[10px] text-gray-400 uppercase tracking-widest">Kuota: <span class="text-neutral-800 font-bold">{{ inv.guests|length if inv else 0 }} / {{ inv.guest_limit if inv else 150 }}</span></p>
+                        </div>
+                        {% if inv and inv.is_paid %}
+                        <form action="{{ url_for('add_guest') }}" method="POST" class="flex w-full md:w-auto gap-2">
+                            <input type="text" name="guest_name" placeholder="Nama Tamu..." required class="py-2 px-4 text-xs border rounded-lg flex-1">
+                            <button type="submit" class="px-6 py-2 bg-neutral-900 text-white rounded-lg text-[9px] font-bold uppercase hover:bg-[--primary-gold]">Tambah</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% if not inv or not inv.is_paid %}
+                        <div class="py-20 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                            <p class="text-neutral-400 text-xs italic px-6">Fitur manajemen tamu terbuka setelah pembayaran dikonfirmasi Admin.</p>
+                        </div>
+                    {% else %}
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <tr class="text-[10px] uppercase text-gray-400 border-b border-gray-50">
+                                    <th class="pb-4 px-2">Nama Tamu</th>
+                                    <th class="pb-4 text-center">Status</th>
+                                    <th class="pb-4 text-right px-2">Opsi</th>
+                                </tr>
+                                {% for guest in inv.guests %}
+                                <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
+                                    <td class="py-4 px-2 text-sm font-bold text-gray-700">{{ guest.name }}</td>
+                                    <td class="py-4 text-center">
+                                        <span class="px-3 py-1 {% if guest.is_opened %}bg-green-50 text-green-600{% else %}bg-neutral-100 text-gray-400{% endif %} text-[8px] uppercase font-bold rounded-full">{{ 'Dibuka' if guest.is_opened else 'Pending' }}</span>
+                                    </td>
+                                    <td class="py-4 text-right px-2">
+                                        <button onclick="copyToClipboardGuest('{{ inv.slug }}', '{{ guest.name }}')" class="text-[9px] font-bold text-blue-600">Link WA</button>
+                                        <a href="{{ url_for('delete_guest', guest_id=guest.id) }}" class="text-[9px] font-bold text-red-400 ml-4">Hapus</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-8 lg:sticky lg:top-12">
+            <div class="admin-card p-8" data-aos="fade-left">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-50 pb-4">
+                    <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Live Preview</h3>
+                    <span class="w-2 h-2 {% if inv and inv.is_paid %}bg-green-500{% else %}bg-amber-500{% endif %} rounded-full shadow-sm"></span>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-100 text-center">
+                        <p class="text-[9px] font-bold text-gray-400 uppercase mb-3 tracking-widest">Pratinjau Desain</p>
+                        {% if inv and inv.theme_name %}
+                            <a href="/preview/{{ inv.theme_name }}" target="_blank" class="block w-full py-3 bg-white border border-gray-200 rounded-lg text-[10px] font-bold uppercase hover:bg-gray-50 transition-all shadow-sm">Buka Pratinjau</a>
+                        {% else %}
+                            <a href="/catalog" class="block w-full py-3 bg-amber-50 border border-amber-200 text-amber-700 rounded-lg text-[10px] font-bold uppercase hover:bg-amber-100 transition-all">Pilih Tema Dahulu</a>
+                        {% endif %}
                     </div>
 
                     {% if inv %}
-                        <div class="bg-white/5 p-6 rounded-[2rem] border border-white/10 mb-8 relative z-10 backdrop-blur-sm hover:border-[--gold]/30 transition-colors">
-                            <p class="text-[9px] text-gray-500 uppercase mb-3 font-bold tracking-widest text-center">Preview Link</p>
-                            <a href="/to/{{ inv.slug }}" target="_blank" class="text-sm font-luxury gold-text block text-center truncate italic hover:underline">
-                                wedding.id/to/{{ inv.slug }}
-                            </a>
-                        </div>
-                        <div class="grid grid-cols-2 gap-4 relative z-10">
-                            <button type="button" onclick="copyToClipboard('{{ inv.slug }}')" class="bg-white/10 hover:bg-white/20 py-4 rounded-2xl text-[9px] font-bold tracking-widest transition-all uppercase">Salin Link</button>
-                            <a href="/to/{{ inv.slug }}" target="_blank" class="bg-[--gold] text-center py-4 rounded-2xl text-[9px] font-bold tracking-widest text-black transition-all uppercase hover:brightness-110">Buka</a>
-                        </div>
-                    {% else %}
-                        <p class="text-center text-xs text-neutral-500 py-10 italic relative z-10">Lengkapi data untuk mengaktifkan link.</p>
-                    {% endif %}
-                </div>
+                        {% if inv.is_paid %}
+                            <div class="bg-green-50 p-6 rounded-2xl border border-green-100 text-center">
+                                <p class="text-[9px] font-bold text-green-600 uppercase tracking-widest mb-1">Akses Verified</p>
+                                <p class="text-[10px] text-green-800 font-bold uppercase mb-4">{{ inv.tier }} Tier</p>
+                                <input type="text" readonly value="wedding.id/to/{{ inv.slug }}" class="w-full bg-white text-[10px] font-mono py-3 text-center rounded-lg border-none shadow-inner mb-4">
+                                <button onclick="copyToClipboard('{{ inv.slug }}')" class="btn-primary w-full py-3 text-[9px]">Salin Link Utama</button>
+                            </div>
+                        {% elif inv.payment_proof %}
+                            <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100 text-center space-y-4">
+                                <p class="text-[10px] font-bold text-blue-700 uppercase tracking-widest animate-pulse">Menunggu Verifikasi</p>
+                                <img src="{{ inv.payment_proof }}" class="w-20 mx-auto rounded-lg opacity-50 grayscale border border-gray-200">
+                            </div>
+                        {% else %}
+                            <div class="space-y-6">
+                                <div class="space-y-3">
+                                    <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest text-center">Pilih Paket Distribusi</p>
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <div onclick="updateTotal(0, 'Basic', 150)" id="pkg-basic" class="pkg-card p-2 rounded-xl text-center selected-gold">
+                                            <p class="text-[6px] font-bold text-neutral-400 uppercase">Basic</p>
+                                            <p class="text-[9px] font-bold text-neutral-800">150</p>
+                                        </div>
+                                        <div onclick="updateTotal(30000, 'Premium', 500)" id="pkg-premium" class="pkg-card p-2 rounded-xl text-center bg-white">
+                                            <p class="text-[6px] font-bold text-amber-600 uppercase">Premium</p>
+                                            <p class="text-[9px] font-bold text-neutral-800">500</p>
+                                        </div>
+                                        <div onclick="updateTotal(100000, 'Unlimited', '∞')" id="pkg-unlimited" class="pkg-card p-2 rounded-xl text-center bg-white border-dashed border-2">
+                                            <p class="text-[6px] font-bold text-purple-600 uppercase">Unlimited</p>
+                                            <p class="text-[9px] font-bold text-neutral-800">UNLIM</p>
+                                        </div>
+                                    </div>
+                                </div>
 
-                <div class="bg-white p-8 rounded-[2.5rem] border border-neutral-100 shadow-sm" data-aos="fade-left" data-aos-delay="200">
-                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-neutral-800 mb-6">Tips Foto Luxury</h4>
-                    <ul class="text-[11px] text-neutral-500 space-y-4 italic leading-relaxed">
-                        <li class="flex items-start"><span class="mr-3 gold-text">✧</span> Gunakan foto berkualitas tinggi (HD) agar tidak pecah.</li>
-                        <li class="flex items-start"><span class="mr-3 gold-text">✧</span> Foto Pria & Wanita sebaiknya memiliki tone warna senada.</li>
-                        <li class="flex items-start"><span class="mr-3 gold-text">✧</span> Foto Romantis Berdua disarankan format tegak (Portrait).</li>
-                    </ul>
+                                <div class="bg-neutral-900 p-6 rounded-2xl text-center shadow-xl">
+                                    <p class="text-[8px] text-gray-400 uppercase tracking-widest mb-1">Total Tagihan:</p>
+                                    <h4 id="display-total" class="text-2xl font-bold text-white">Rp {{ "{:,.0f}".format(price if price else 0).replace(',', '.') }}</h4>
+                                    <p id="display-tier" class="text-[9px] text-[--primary-gold] font-bold uppercase mt-2">Basic Paket (150 Tamu)</p>
+                                </div>
+
+                                <form action="{{ url_for('upload_payment_proof') }}" method="POST" enctype="multipart/form-data" class="space-y-3">
+                                    <input type="hidden" name="selected_tier_input" id="selected-tier-input" value="Basic">
+                                    <div class="upload-zone p-6 text-center group">
+                                        <span class="text-[9px] font-bold text-gray-400 uppercase group-hover:text-[--primary-gold]">Upload Bukti Bayar</span>
+                                        <input type="file" name="proof_file" accept="image/*" required class="absolute inset-0 opacity-0 z-30 cursor-pointer">
+                                    </div>
+                                    <button type="submit" class="w-full py-4 bg-amber-600 text-white rounded-xl font-bold text-[10px] uppercase shadow-lg">Konfirmasi Bayar</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    {% endif %}
                 </div>
             </div>
 
+            <div class="admin-card p-8">
+                <div class="field-label">URL Identifier (Slug)</div>
+                <input type="text" name="slug" value="{{ inv.slug if inv else '' }}" placeholder="nama-undangan" form="main-form" id="slug-input" class="bg-gray-50 font-mono text-xs mb-6" required>
+                
+                <div class="field-label">Tema Terpilih</div>
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-bold uppercase tracking-widest text-neutral-800">{% if inv and inv.theme_name %} {{ inv.theme_name }} {% else %} -- {% endif %}</p>
+                    {% if inv and inv.is_paid %}<button type="button" onclick="showResetModal()" class="text-[9px] font-bold text-[--primary-gold] border-b border-[--primary-gold] uppercase">Ganti Tema</button>
+                    {% else %}<a href="/catalog" class="text-[9px] font-bold text-[--primary-gold] border-b border-[--primary-gold] uppercase">Ganti Tema</a>{% endif %}
+                </div>
+            </div>
         </div>
-    </form>
+    </div>
+</div>
+
+<div id="reset-modal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-6">
+    <div class="absolute inset-0 bg-neutral-900/60 backdrop-blur-md" onclick="hideResetModal()"></div>
+    <div class="modal-content-glass relative w-full max-w-md rounded-[2.5rem] p-10 shadow-2xl text-center">
+        <div class="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-8"><svg class="w-10 h-10 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+        <h3 class="font-serif-luxury text-3xl text-neutral-800 mb-4">Reset Pembayaran?</h3>
+        <p class="text-neutral-500 text-sm mb-8">Ganti tema akan meriset status lunas. Kamu harus bayar ulang untuk tema baru.</p>
+        <div class="space-y-3">
+            <a href="/catalog" class="block w-full py-4 bg-neutral-900 text-white rounded-2xl font-black text-[10px] uppercase">Lanjut Ganti Tema</a>
+            <button onclick="hideResetModal()" class="block w-full py-4 bg-white text-neutral-400 rounded-2xl font-black text-[10px] uppercase">Batal</button>
+        </div>
+    </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    // Fungsi universal untuk preview gambar dan update styling dropzone
-    function setupImagePreview(inputId, previewId, dropzoneId) {
+    AOS.init({ duration: 800, once: true });
+
+    // TAB SWITCH LOGIC
+    function switchTab(tabId) {
+        // IDs
+        const editor = document.getElementById('content-editor');
+        const guest = document.getElementById('guest-manager');
+        const btnEditor = document.getElementById('btn-editor');
+        const btnGuest = document.getElementById('btn-guest');
+
+        if(tabId === 'content-editor') {
+            editor.classList.remove('hidden');
+            guest.classList.add('hidden');
+            btnEditor.classList.add('active');
+            btnGuest.classList.remove('active');
+        } else {
+            editor.classList.add('hidden');
+            guest.classList.remove('hidden');
+            btnEditor.classList.remove('active');
+            btnGuest.classList.add('active');
+        }
+    }
+
+    // UPDATE TOTAL PRICE
+    function updateTotal(addonPrice, tierName, guestCount) {
+        const basePrice = {{ price|tojson if price else 0 }};
+        const totalPrice = basePrice + addonPrice;
+        const formatted = "Rp " + totalPrice.toLocaleString('id-ID');
+        
+        document.getElementById('display-total').innerText = formatted;
+        document.getElementById('display-tier').innerText = tierName + " Paket (" + guestCount + " Tamu)";
+        document.getElementById('selected-tier-input').value = tierName;
+        
+        // Handle Box Styles
+        const ids = ['pkg-basic', 'pkg-premium', 'pkg-unlimited'];
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            el.classList.remove('selected-gold', 'selected-purple', 'bg-white');
+            el.classList.add('bg-white');
+        });
+        
+        const sel = document.getElementById('pkg-' + tierName.toLowerCase());
+        sel.classList.remove('bg-white');
+        if(tierName === 'Unlimited') sel.classList.add('selected-purple');
+        else sel.classList.add('selected-gold');
+    }
+
+    // IMAGE PREVIEW SETUP
+    function setupPreview(inputId, previewId, dropzoneId) {
         const input = document.getElementById(inputId);
         const preview = document.getElementById(previewId);
         const dropzone = document.getElementById(dropzoneId);
-
-        input.onchange = function (evt) {
-            const [file] = this.files;
-            if (file) {
-                // Update source gambar preview
-                preview.src = URL.createObjectURL(file);
-                // Tambahkan class 'has-image' untuk menyembunyikan icon dan memunculkan preview
-                dropzone.classList.add('has-image');
-                
-                // Update text di hero_img_file khusus (karena layout berbeda)
-                if (inputId === 'hero_img_file') {
-                    document.getElementById('file-name').innerText = file.name;
+        if(input && preview && dropzone) {
+            input.onchange = function () {
+                const [file] = this.files;
+                if (file) { 
+                    preview.src = URL.createObjectURL(file); 
+                    dropzone.classList.add('active-preview'); 
                 }
-            }
-        };
+            };
+        }
     }
 
-    // Inisialisasi untuk ke-4 input foto
-    setupImagePreview('hero_img_file', 'prev-hero', 'drop-hero');
-    setupImagePreview('couple_img_file', 'prev-couple', 'drop-couple');
-    setupImagePreview('groom_img_file', 'prev-groom', 'drop-groom');
-    setupImagePreview('bride_img_file', 'prev-bride', 'drop-bride');
+    // Run preview setup for ALL images
+    setupPreview('hero_img_file', 'prev-hero', 'drop-hero');
+    setupPreview('couple_img_file', 'prev-couple', 'drop-couple');
+    setupPreview('groom_img_file', 'prev-groom', 'drop-groom');
+    setupPreview('bride_img_file', 'prev-bride', 'drop-bride');
 
-    // Otomatis bersihkan input slug (kecil, tanpa spasi, tanpa simbol)
-    document.getElementById('slug-input').oninput = function() {
-        this.value = this.value.toLowerCase()
-                    .replace(/\s+/g, '-')           // Ganti spasi dengan -
-                    .replace(/[^\w\-]+/g, '');       // Hapus karakter aneh
-    };
+    // UI Helpers
+    function showResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function hideResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function copyToClipboard(slug) { const fullUrl = window.location.origin + '/to/' + slug; navigator.clipboard.writeText(fullUrl).then(() => { alert('Tautan Utama Disalin!'); }); }
+    function copyToClipboardGuest(slug, name) {
+    // 1. Susun Link & Pesan
+    const fullUrl = window.location.origin + '/to/' + slug + '?to=' + encodeURIComponent(name);
+    const pesan = `Halo *${name}*,%0A%0AKami mengundang Anda untuk hadir di acara pernikahan kami. Silakan buka link undangan digital di bawah ini untuk informasi lengkap:%0A%0A${fullUrl}%0A%0ATerima kasih!`;
 
-    // Fungsi Salin Link
-    function copyToClipboard(slug) {
-        const fullUrl = window.location.origin + '/to/' + slug;
-        navigator.clipboard.writeText(fullUrl).then(() => {
-            // Kita gunakan alert minimalis (profesional)
-            alert('Link undangan berhasil disalin ke clipboard!');
-        }).catch(err => {
-            console.error('Gagal menyalin: ', err);
-        });
+    // 2. LANGSUNG BUKA WHATSAPP (Aksi utama harus paling atas agar tidak diblokir browser)
+    const waUrl = `https://wa.me/?text=${pesan}`;
+    const newWindow = window.open(waUrl, '_blank');
+
+    // Cek jika popup diblokir oleh browser
+    if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+        alert('Mohon izinkan Popup pada browser Anda untuk membuka WhatsApp otomatis.');
     }
+
+    // 3. Proses salin ke memori tetap jalan di background
+    const tempInput = document.createElement("input");
+    tempInput.value = fullUrl;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+    
+    console.log('Link khusus ' + name + ' berhasil disalin ke memori.');
+}
+    document.getElementById('slug-input').oninput = function() { this.value = this.value.toLowerCase().replace(/\s+/g, '-').replace(/[^\w\-]+/g, ''); };
+    window.addEventListener('DOMContentLoaded', () => {
+    // Jika di URL ada #guest-manager, otomatis jalankan fungsi switchTab
+    if (window.location.hash === '#guest-manager') {
+        switchTab('guest-manager');
+    }
+});
 </script>
 {% endblock %}

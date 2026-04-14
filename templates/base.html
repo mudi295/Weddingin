@@ -2,175 +2,253 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}WeddingID - Premium Digital Invitation{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}WeddingID — Artisan Digital Invitation{% endblock %}</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Montserrat:wght@100;300;400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        :root { --gold: #c5a059; --dark: #1a1a1a; --cream: #fdfaf7; }
-        body { font-family: 'Montserrat', sans-serif; background-color: var(--cream); color: var(--dark); overflow-x: hidden; }
+        :root { 
+            --royal-gold: #b3925a; 
+            --deep-charcoal: #1a1a1a; 
+            --soft-ivory: #faf9f6; 
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--soft-ivory); 
+            color: var(--deep-charcoal); 
+            overflow-x: hidden; 
+        }
+
         .font-luxury { font-family: 'Cormorant Garamond', serif; }
         
+        /* Navigation Prestige Effect */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            transition: all 0.4s ease;
+            background: rgba(250, 249, 246, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .nav-scrolled {
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+            padding-top: 0.8rem;
+            padding-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px -20px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(179, 146, 90, 0.1);
         }
 
-        .toast-active { animation: slideIn 0.5s ease-out forwards; }
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        /* Sophisticated Toast */
+        .toast-entrance { animation: toastSlide 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+        @keyframes toastSlide {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
-        #mobile-menu { transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0); }
+        /* Link Shimmer Effect */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 50%;
+            width: 0; height: 1px;
+            background: var(--royal-gold);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--soft-ivory); }
+        ::-webkit-scrollbar-thumb { background: var(--royal-gold); }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen antialiased">
 
-    <nav id="main-nav" class="glass-nav sticky top-0 z-[100] border-b border-gray-100/50 px-6 py-5">
+    <nav id="main-nav" class="glass-nav sticky top-0 z-[1000] px-8 py-7">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="/" class="group">
-                <span class="text-2xl font-luxury font-bold tracking-tighter text-[--gold]">
-                    WEDDING<span class="text-neutral-400 font-light">.ID</span>
+            
+            <a href="/" class="group relative">
+                <span class="text-2xl md:text-3xl font-luxury font-bold tracking-tighter text-neutral-800 transition-colors group-hover:text-[--royal-gold]">
+                    WEDDING<span class="text-[--royal-gold] font-light">ID</span>
                 </span>
+                <div class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[--royal-gold] group-hover:w-full transition-all duration-500"></div>
             </a>
             
-            <div class="hidden md:flex items-center space-x-8 text-[10px] font-bold tracking-[0.2em] text-neutral-500">
-                <a href="/" class="hover:text-[--gold] transition-colors">HOME</a>
-                
-                <a href="/catalog" class="hover:text-[--gold] transition-colors">CATALOG</a>
+            <div class="hidden md:flex items-center space-x-12 text-[10px] font-bold tracking-[0.4em] text-neutral-400">
+                <a href="/" class="nav-link hover:text-neutral-800 transition-colors uppercase">Beranda</a>
+                <a href="/catalog" class="nav-link hover:text-neutral-800 transition-colors uppercase">Collection</a>
 
                 {% if current_user.is_authenticated %}
-                    <a href="/dashboard" class="hover:text-[--gold] transition-colors">DASHBOARD</a>
-                    <a href="/logout" class="text-red-400 hover:text-red-600 transition-colors">LOGOUT</a>
+                    <a href="/dashboard" class="nav-link text-[--royal-gold] uppercase">Sanctuary</a>
+                    <a href="/logout" class="hover:text-red-800 transition-colors flex items-center opacity-50 hover:opacity-100">
+                        <span class="mr-2 italic font-serif lowercase tracking-normal text-sm">leave</span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
                 {% else %}
-                    <a href="/login" class="hover:text-[--gold] transition-colors uppercase">Login</a>
-                    <a href="/register" class="bg-[--gold] text-white px-8 py-3 rounded-full hover:bg-black transition-all transform hover:-translate-y-0.5 shadow-lg shadow-[--gold]/20">
-                        DAFTAR
+                    <a href="/login" class="nav-link hover:text-neutral-800 transition-colors uppercase">Sign In</a>
+                    <a href="/register" class="group relative px-10 py-3.5 overflow-hidden rounded-full transition-all">
+                        <span class="absolute inset-0 w-full h-full bg-neutral-900"></span>
+                        <span class="absolute inset-0 w-full h-full bg-[--royal-gold] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+                        <span class="relative text-white group-hover:text-white transition-colors">JOIN PRESTIGE</span>
                     </a>
                 {% endif %}
             </div>
 
-            <button onclick="toggleMobileMenu()" class="md:hidden text-[--gold] focus:outline-none p-1">
-                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
+            <button onclick="toggleMobileMenu()" class="md:hidden group p-2">
+                <div class="w-6 h-[1px] bg-neutral-800 mb-1.5 transition-all group-hover:w-8"></div>
+                <div class="w-8 h-[1px] bg-[--royal-gold] mb-1.5"></div>
+                <div class="w-5 h-[1px] bg-neutral-800 transition-all group-hover:w-8"></div>
             </button>
         </div>
     </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 z-[150] bg-white translate-x-full md:hidden">
-        <div class="flex flex-col h-full p-8">
-            <div class="flex justify-between items-center mb-16">
-                <span class="font-luxury text-[--gold] text-2xl font-bold italic">WeddingID</span>
-                <button onclick="toggleMobileMenu()" class="text-neutral-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M6 18L18 6M6 6l12 12" />
+    <div id="mobile-menu" class="fixed inset-0 z-[1500] bg-white transform translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.85, 0, 0.15, 1)] md:hidden">
+        <div class="flex flex-col h-full p-10">
+            <div class="flex justify-between items-center mb-24">
+                <span class="font-luxury text-[--royal-gold] text-3xl font-bold italic tracking-tighter">W.ID</span>
+                <button onclick="toggleMobileMenu()" class="p-2 border border-neutral-100 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
             
-            <div class="flex flex-col space-y-8 text-center">
-                <a href="/" class="text-2xl font-luxury text-neutral-800" onclick="toggleMobileMenu()">Home</a>
-                
-                <a href="/catalog" class="text-2xl font-luxury text-neutral-800" onclick="toggleMobileMenu()">Catalog</a>
+            <div class="flex flex-col space-y-10">
+                <a href="/" class="text-5xl font-luxury text-neutral-800 italic" onclick="toggleMobileMenu()">Home</a>
+                <a href="/catalog" class="text-5xl font-luxury text-neutral-800 italic" onclick="toggleMobileMenu()">Catalog</a>
 
                 {% if current_user.is_authenticated %}
-                    <a href="/dashboard" class="text-2xl font-luxury text-neutral-800" onclick="toggleMobileMenu()">Dashboard</a>
-                    <a href="/logout" class="text-lg font-bold tracking-widest text-red-400 uppercase" onclick="toggleMobileMenu()">Logout</a>
+                    <a href="/dashboard" class="text-5xl font-luxury text-[--royal-gold] italic" onclick="toggleMobileMenu()">Dashboard</a>
+                    <a href="/logout" class="text-xs font-bold tracking-[0.4em] text-red-400 uppercase pt-4" onclick="toggleMobileMenu()">End Session</a>
                 {% else %}
-                    <a href="/login" class="text-2xl font-luxury text-neutral-800" onclick="toggleMobileMenu()">Login</a>
-                    <a href="/register" class="bg-[--gold] text-white px-10 py-5 rounded-full font-bold tracking-widest text-xs shadow-xl mx-auto" onclick="toggleMobileMenu()">
-                        DAFTAR SEKARANG
-                    </a>
+                    <a href="/login" class="text-5xl font-luxury text-neutral-800 italic" onclick="toggleMobileMenu()">Login</a>
+                    <a href="/register" class="inline-block text-[10px] font-bold tracking-[0.4em] text-[--royal-gold] uppercase pt-4" onclick="toggleMobileMenu()">Create Membership</a>
                 {% endif %}
             </div>
             
-            <div class="mt-auto text-center">
-                <p class="text-[9px] tracking-[0.4em] text-gray-300 uppercase">Premium Digital Solution</p>
+            <div class="mt-auto pb-10 border-t border-neutral-50 pt-10 text-center">
+                <p class="text-[10px] tracking-[0.5em] text-neutral-300 uppercase italic">Elevating Digital Legacies</p>
             </div>
         </div>
     </div>
 
-    <div class="fixed top-24 right-6 z-[110] space-y-3 pointer-events-none">
+    <div class="fixed top-28 left-1/2 -translate-x-1/2 z-[1100] space-y-4 pointer-events-none w-full max-w-md px-6">
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 {% for message in messages %}
-                    <div class="toast-active pointer-events-auto bg-white border-l-4 border-[--gold] px-6 py-4 shadow-2xl rounded-r-xl flex items-center space-x-4 min-w-[280px]">
-                        <div class="bg-[--gold]/10 p-2 rounded-full">
-                            <svg class="w-4 h-4 text-[--gold]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="toast-entrance pointer-events-auto bg-white/90 backdrop-blur-xl border border-[--royal-gold]/20 p-5 shadow-2xl rounded-2xl flex items-center justify-between group">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-[--royal-gold]/10 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-[--royal-gold]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <p class="text-[11px] font-bold text-neutral-700 uppercase tracking-widest">{{ message }}</p>
                         </div>
-                        <p class="text-[11px] font-bold text-neutral-600 uppercase tracking-wider">{{ message }}</p>
+                        <button onclick="this.parentElement.remove()" class="text-neutral-300 hover:text-neutral-800 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="1.5"/></svg>
+                        </button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
     </div>
 
-    <main class="flex-grow">
+    <main class="flex-grow pt-4">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="bg-white border-t border-gray-50 pt-20 pb-10">
-        <div class="max-w-7xl mx-auto px-8 text-center">
-            <h2 class="font-luxury text-3xl text-[--gold] mb-4">WEDDING.ID</h2>
-            <p class="text-gray-400 text-sm max-w-sm mx-auto font-light leading-relaxed mb-10">
-                Layanan pembuatan undangan digital nomor satu di Indonesia. Cepat, murah, dan hasil memuaskan.
-            </p>
-            <div class="pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4 text-[9px] tracking-[0.3em] text-gray-400 uppercase font-bold">
-                <p>© 2026 Wedding.ID — Solusi Momen Spesial Anda</p>
-                <div class="flex space-x-6 uppercase tracking-[0.1em]">
-                    <a href="#" class="hover:text-[--gold]">Instagram</a>
-                    <a href="#" class="hover:text-[--gold]">WhatsApp</a>
+    <footer class="bg-white border-t border-neutral-100 pt-32 pb-16 px-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[--soft-ivory] rounded-full blur-[100px] -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-start">
+                
+                <div class="md:col-span-5 space-y-8">
+                    <h2 class="font-luxury text-4xl text-neutral-800 tracking-tighter">WEDDING<span class="text-[--royal-gold]">ID</span></h2>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed max-w-sm">
+                        Kurasi desain undangan digital premium dengan standar estetika tinggi. Kami percaya bahwa setiap awal perjalanan layak mendapatkan perayaan visual yang abadi.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-[--royal-gold] hover:opacity-50 transition-opacity"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+                        <a href="#" class="text-[--royal-gold] hover:opacity-50 transition-opacity"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.548 0-9.04 4.141-9.04 8.384 0 2.185.903 4.675 2.822 5.481.303.127.425.069.493-.19.063-.243.205-.819.281-1.112.106-.407.054-.546-.25-.911-.694-.824-1.13-1.897-1.13-3.421 0-4.423 3.328-7.71 7.99-7.71 4.354 0 7.54 2.732 7.54 7.222 0 4.848-2.115 8.198-5.242 8.198-1.723 0-3.012-1.425-2.599-3.175.495-2.09 1.455-4.341 1.455-5.849 0-1.348-.725-2.472-2.221-2.472-1.763 0-3.178 1.824-3.178 4.265 0 1.554.526 2.605.526 2.605l-2.122 8.979c-.63 2.666-.093 5.92-.047 6.223.029.191.246.236.347.103.142-.187 1.972-2.446 2.593-4.698l1.31-5.543c.538 1.026 2.11 1.93 3.782 1.93 4.975 0 8.353-4.544 8.353-10.603 0-4.571-3.864-8.847-9.743-8.847z"/></svg></a>
+                    </div>
                 </div>
+
+                <div class="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-10">
+                    <div class="space-y-6">
+                        <p class="text-[10px] font-bold tracking-[0.4em] uppercase text-neutral-800">Curation</p>
+                        <ul class="text-xs space-y-4 text-neutral-400 font-light">
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Luxury Series</a></li>
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Minimalist</a></li>
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Artisan Edition</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-6">
+                        <p class="text-[10px] font-bold tracking-[0.4em] uppercase text-neutral-800">Support</p>
+                        <ul class="text-xs space-y-4 text-neutral-400 font-light">
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Help Center</a></li>
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Terms of Love</a></li>
+                            <li><a href="#" class="hover:text-[--royal-gold] transition-colors">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-32 pt-10 border-t border-neutral-50 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[9px] tracking-[0.5em] text-neutral-300 uppercase">© 2026 WeddingID Studio — All Rights Reserved</p>
+                <p class="text-[9px] tracking-[0.5em] text-neutral-300 uppercase">Crafted with <span class="text-[--royal-gold]">Passion</span></p>
             </div>
         </div>
     </footer>
 
     <script>
+        // Smooth Toggle for Mobile Menu
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            const isOpen = menu.classList.contains('translate-x-0');
+            const body = document.body;
+            const isOpen = menu.classList.contains('translate-y-0');
+            
             if (!isOpen) {
-                menu.classList.remove('translate-x-full');
-                menu.classList.add('translate-x-0');
-                document.body.style.overflow = 'hidden';
+                menu.classList.replace('translate-y-full', 'translate-y-0');
+                body.style.overflow = 'hidden';
             } else {
-                menu.classList.remove('translate-x-0');
-                menu.classList.add('translate-x-full');
-                document.body.style.overflow = 'auto';
+                menu.classList.replace('translate-y-0', 'translate-y-full');
+                body.style.overflow = 'auto';
             }
         }
 
+        // Elegant Navbar Scroll Interaction
         window.addEventListener('scroll', function() {
             const nav = document.getElementById('main-nav');
-            if (window.scrollY > 50) {
+            if (window.scrollY > 40) {
                 nav.classList.add('nav-scrolled');
             } else {
                 nav.classList.remove('nav-scrolled');
             }
         });
 
-        setTimeout(() => {
-            const toasts = document.querySelectorAll('.toast-active');
-            toasts.forEach(t => {
-                t.style.opacity = '0';
-                t.style.transform = 'translateX(50px)';
-                t.style.transition = 'all 0.6s ease';
-                setTimeout(() => t.remove(), 600);
+        // Auto-dismiss Toasts with Smooth Exit
+        window.addEventListener('DOMContentLoaded', () => {
+            const toasts = document.querySelectorAll('.toast-entrance');
+            toasts.forEach(toast => {
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(-10px)';
+                    toast.style.transition = 'all 0.8s ease';
+                    setTimeout(() => toast.remove(), 800);
+                }, 4500);
             });
-        }, 5000);
+        });
     </script>
     {% block extra_js %}{% endblock %}
 </body>

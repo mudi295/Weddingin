@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel | WeddingID{% endblock %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --royal-gold: #c5a059;
+            --dark-sidebar: #0f1115;
+            --luxury-bg: #f8fafc;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--luxury-bg);
+            color: #1e293b;
+        }
+
+        .font-luxury { font-family: 'Cormorant Garamond', serif; }
+
+        /* Sidebar Styling */
+        .sidebar-premium {
+            background: var(--dark-sidebar);
+            border-right: 1px solid rgba(197, 160, 89, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.5rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin: 0 1rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--royal-gold);
+            background: rgba(197, 160, 89, 0.08);
+        }
+
+        .nav-link svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 1rem;
+        }
+
+        /* Card Luxury */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #c5a059 0%, #8c703d 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen flex">
+        <aside class="w-72 sidebar-premium text-white hidden lg:flex flex-col sticky top-0 h-screen z-50">
+            <div class="p-10 mb-6">
+                <h1 class="text-3xl font-luxury tracking-tighter text-[--royal-gold]">
+                    WeddingID
+                    <span class="text-white text-[9px] block tracking-[0.4em] uppercase opacity-40 mt-1">Admin Console</span>
+                </h1>
+            </div>
+            
+            <nav class="flex-1 space-y-2">
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.path == url_for('admin_dashboard') %}active{% endif %}">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7" stroke-width="2" stroke-linecap="round"/></svg>
+                    Theme Repository
+                </a>
+
+                <a href="{{ url_for('admin_transactions') }}" class="nav-link {% if request.path == url_for('admin_transactions') %}active{% endif %}">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Transactions
+                </a>
+                
+                <a href="{{ url_for('admin_users') }}" class="nav-link {% if request.path == url_for('admin_users') %}active{% endif %}">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    User Management
+                </a>
+
+                <div class="pt-10 px-10">
+                    <p class="text-[9px] uppercase tracking-[0.3em] text-gray-600 font-black mb-4">External</p>
+                </div>
+
+                <a href="{{ url_for('index') }}" target="_blank" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-width="2"/></svg>
+                    Live Preview Site
+                </a>
+            </nav>
+
+            <div class="p-8 border-t border-white/5">
+                <div class="flex items-center space-x-4 mb-6 px-2">
+                    <div class="w-8 h-8 rounded-full bg-[--royal-gold] flex items-center justify-center text-xs font-bold">A</div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-tighter">Administrator</p>
+                        <p class="text-[10px] text-gray-500">System Root</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="flex items-center space-x-2 text-red-500 hover:text-red-400 text-[10px] font-black uppercase tracking-widest px-2 transition-all">
+                    <span>Sign Out</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <header class="h-20 bg-white/80 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-8 z-30">
+                <div class="lg:hidden">
+                    <h1 class="text-xl font-luxury text-[--royal-gold]">WeddingID</h1>
+                </div>
+                <div class="flex-1"></div>
+                <div class="flex items-center space-x-6">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Server Status: <span class="text-green-500 italic">Online</span></span>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8 bg-[#f8fafc]">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="mb-6 p-4 rounded-xl border-l-4 text-[10px] font-bold uppercase tracking-widest shadow-sm
+                        {% if category == 'danger' %} bg-red-50 border-red-400 text-red-700
+                        {% elif category == 'success' %} bg-green-50 border-green-400 text-green-700
+                        {% else %} bg-blue-50 border-blue-400 text-blue-700 {% endif %}">
+                        {{ message }}
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="fixed inset-0 z-[20000] hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-neutral-950/60 backdrop-blur-sm transition-opacity" onclick="closeDeleteModal()"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="glass-card w-full max-w-sm rounded-[2.5rem] p-10 text-center shadow-2xl transform transition-all" data-aos="zoom-in" data-aos-duration="300">
+                <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                </div>
+                
+                <h3 class="text-2xl font-luxury text-neutral-800 mb-2">Konfirmasi Hapus</h3>
+                <p id="delete-modal-text" class="text-xs text-neutral-400 leading-relaxed mb-10 uppercase tracking-widest">
+                    Apakah Anda yakin ingin menghapus data ini secara permanen?
+                </p>
+                
+                <div class="flex flex-col space-y-3">
+                    <a id="confirm-delete-btn" href="#" class="w-full py-4 bg-red-500 text-white rounded-2xl font-bold text-[10px] uppercase tracking-[0.2em] hover:bg-red-600 transition-all shadow-lg shadow-red-200">
+                        Ya, Hapus Permanen
+                    </a>
+                    <button onclick="closeDeleteModal()" class="w-full py-4 bg-neutral-100 text-neutral-500 rounded-2xl font-bold text-[10px] uppercase tracking-[0.2em] hover:bg-neutral-200 transition-all">
+                        Batalkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        let deleteModal = document.getElementById('delete-modal');
+        let deleteText = document.getElementById('delete-modal-text');
+        let confirmBtn = document.getElementById('confirm-delete-btn');
+
+        function openDeleteModal(url, message) {
+            confirmBtn.href = url;
+            if(message) deleteText.innerText = message;
+            deleteModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDeleteModal() {
+            deleteModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

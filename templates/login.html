@@ -1,62 +1,128 @@
 {% extends "base.html" %}
 
-{% block title %}Login - WeddingID{% endblock %}
+{% block title %}Masuk Ke Dashboard — WeddingID{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* Animasi masuk lembut untuk card */
-    .fade-in-soft {
-        animation: fadeInSoft 1s ease-out forwards;
+    :root { 
+        --gold: #b3925a; 
+        --gold-light: #ecd4a5;
+        --bg-light: #F9F5F0;
+        --text-dark: #333333;
     }
 
-    @keyframes fadeInSoft {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+    .font-luxury { font-family: 'Cormorant Garamond', serif; }
+
+    /* Entry Animation: Silk Transition */
+    .reveal-login {
+        opacity: 0;
+        transform: scale(0.98) translateY(20px);
+        animation: revealLogin 1.2s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+    }
+
+    @keyframes revealLogin {
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Light Glassmorphism */
+    .glass-luxury {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(179, 146, 90, 0.25);
+    }
+
+    /* Input Focus State */
+    .input-field {
+        background: rgba(255, 255, 255, 0.4) !important;
+        border: 1px solid rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .input-field:focus {
+        background: #fff !important;
+        border-color: var(--gold) !important;
+        box-shadow: 0 15px 30px -10px rgba(179, 146, 90, 0.15) !important;
+    }
+
+    /* Button Action */
+    .btn-action {
+        background: var(--text-dark);
+        color: white;
+        letter-spacing: 0.5em;
+        transition: all 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-action:hover {
+        background: var(--gold);
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(179, 146, 90, 0.35);
+    }
+
+    .divider-prestige {
+        height: 1px;
+        width: 60px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="min-h-[80vh] flex items-center justify-center p-6 bg-[#fcfaf7]">
+<div class="min-h-[90vh] flex items-center justify-center p-6 bg-[#F9F5F0] relative overflow-hidden">
     
-    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl w-full max-w-md border border-gray-100 fade-in-soft">
-        
-        <div class="text-center mb-10">
-            <h1 class="text-3xl font-luxury text-[#c5a059] mb-2">Welcome Back</h1>
-            <p class="text-gray-400 text-sm font-light">Masuk untuk mengelola hari bahagia Anda</p>
-        </div>
-        
-        <form method="POST" class="space-y-6">
-            <div class="space-y-2">
-                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Username</label>
-                <input type="text" name="username" required 
-                    class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#c5a059]/20 focus:border-[#c5a059] transition-all duration-300 placeholder:text-gray-300"
-                    placeholder="Masukkan username">
-            </div>
+    <div class="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-white rounded-full blur-[150px] opacity-70"></div>
+    <div class="absolute bottom-[-10%] left-[-5%] w-[30%] h-[40%] bg-[#ecd4a5] rounded-full blur-[130px] opacity-30"></div>
+
+    <div class="reveal-login w-full max-w-lg relative z-10">
+        <div class="glass-luxury p-12 md:p-16 rounded-[3.5rem] shadow-[0_50px_100px_-20px_rgba(179,146,90,0.1)] border border-white/60">
             
-            <div class="space-y-2">
-                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Password</label>
-                <input type="password" name="password" required 
-                    class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#c5a059]/20 focus:border-[#c5a059] transition-all duration-300 placeholder:text-gray-300"
-                    placeholder="••••••••">
+            <div class="text-center mb-14">
+                <div class="flex items-center justify-center space-x-5 mb-6">
+                    <div class="divider-prestige"></div>
+                    <span class="text-[10px] tracking-[0.8em] text-[--gold] uppercase font-bold">Welcome Back</span>
+                    <div class="divider-prestige"></div>
+                </div>
+                <h1 class="text-5xl font-luxury text-neutral-800 italic">Sign In</h1>
+                <p class="text-gray-400 text-[10px] mt-4 font-light uppercase tracking-[0.3em]">Access your digital celebration</p>
             </div>
 
-            <div class="pt-2">
-                <button type="submit" 
-                    class="w-full bg-[#c5a059] text-white font-bold py-4 rounded-2xl shadow-lg shadow-[#c5a059]/20 hover:bg-black hover:shadow-black/10 transition-all duration-500 transform active:scale-95 tracking-widest text-xs">
-                    LOG IN
-                </button>
+            
+            <form method="POST" class="space-y-10">
+                <div class="group">
+                    <label class="block text-[9px] font-bold uppercase tracking-[0.4em] text-gray-400 mb-4 ml-2">User Identity</label>
+                    <input type="text" name="username" required 
+                        class="input-field w-full px-7 py-5 rounded-3xl outline-none transition-all text-sm font-medium text-neutral-700 placeholder:text-gray-200"
+                        placeholder="USERNAME" autofocus>
+                </div>
+                
+                <div class="group">
+                    <label class="block text-[9px] font-bold uppercase tracking-[0.4em] text-gray-400 mb-4 ml-2">Secret Code</label>
+                    <input type="password" name="password" required 
+                        class="input-field w-full px-7 py-5 rounded-3xl outline-none transition-all text-sm font-medium text-neutral-700 placeholder:text-gray-200"
+                        placeholder="••••••••">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" 
+                        class="btn-action w-full font-bold py-6 rounded-3xl shadow-2xl active:scale-[0.97] text-[11px] uppercase border-b border-white/10">
+                        Authenticate Access
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-20 pt-10 border-t border-gray-100/60 text-center">
+                <p class="text-[10px] text-gray-400 uppercase tracking-[0.4em]">
+                    New to the platform? 
+                    <a href="/register" class="text-[--gold] font-black hover:text-neutral-800 transition-all duration-300 block mt-4 border-b border-transparent hover:border-[--gold] mx-auto w-max pb-1">
+                        CREATE AN ACCOUNT
+                    </a>
+                </p>
             </div>
-        </form>
-        
-        <div class="mt-10 pt-6 border-t border-gray-50 text-center">
-            <p class="text-xs text-gray-400 uppercase tracking-widest">
-                Belum punya akun? 
-                <a href="/register" class="text-[#c5a059] font-bold hover:underline decoration-2 underline-offset-4">
-                    Daftar Sekarang
-                </a>
-            </p>
         </div>
+
+        <p class="text-center mt-12 text-[8px] text-gray-400 uppercase tracking-[1em] opacity-40 italic">WeddingID • The Platinum Standard</p>
     </div>
 </div>
 {% endblock %}
